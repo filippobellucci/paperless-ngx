@@ -166,3 +166,33 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6p
 .start { align-items: start; }
 .card p.muted button { border: 0; background: none; padding: 0; font-weight: 700; color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 @media (max-width: 640px) { .panel .paper-big { max-width: 200px; font-size: 6px; } }
+
+/* ---- v2: lenses, visibility, fascicoli, accounts ---- */
+.lenses { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+.lenses button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 14px; color: var(--text); }
+.lenses button .ico { color: var(--v); }
+.lenses button span { color: var(--muted); font-weight: 600; font-size: 12px; }
+.lenses button.on { background: var(--v); border-color: var(--v); color: #fff; }
+.lenses button.on .ico, .lenses button.on span { color: #fff; }
+.vis { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--v); background: color-mix(in srgb, var(--v) 12%, var(--surface)); padding: 1px 8px; border-radius: 99px; white-space: nowrap; vertical-align: 1px; }
+.recent .vis { margin-top: 4px; }
+.mini .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; align-self: center; }
+.fascs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fasc { display: grid; gap: 2px; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--v); border-radius: var(--radius); padding: 16px 18px; }
+.fasc .ico { color: var(--v); }
+.fasc small { color: var(--muted); }
+.fasc:hover { border-color: var(--v); }
+.visrow { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.card { border-left: 6px solid var(--v, var(--line)); }
+.set-row .avatar { width: 32px; height: 32px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex: none; }
+.sheet .avatar { width: 26px; height: 26px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-size: 11px; font-weight: 800; flex: none; }
+.accs { display: flex; gap: 14px; }
+.accs label { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); font-weight: 600; }
+.result > div, .start > *, .panel > * { min-width: 0; }
+@media (max-width: 640px) {
+  .fascs { grid-template-columns: 1fr; }
+  .set-row { flex-wrap: wrap; }
+  .accs { flex-basis: 100%; margin-left: 46px !important; }
+  .lenses { flex-wrap: nowrap; overflow-x: auto; }
+  .lenses button { flex: none; }
+}

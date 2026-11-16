@@ -1,71 +1,82 @@
-# Concepts: Paperless for household documents
+# Concepts: one private archive for the family and its company
 
-Three clickable concepts for the brief in `design/brief.md`, one per structure in `design/ia.md`. Open
-`<slug>/index.html` directly in a browser (no build, no network). UI copy is Italian, with Italian household demo
-data (`data.js`, hand-written; the master copy is `design/concepts/data.js`, copied into each folder).
+Three clickable concepts for the brief in `design/brief.md` (revision 2: personal, family and company documents with
+three visibility levels), one per structure in `design/ia.md`. Open `<slug>/index.html` directly in a browser (no
+build, no network). UI copy is Italian, with Italian demo data (`data.js`, hand-written; the master copy is
+`design/concepts/data.js`, copied into each folder): a family of three, a shared "Casa" account, a company account,
+and the partnership "Saffi Patrimoni s.s." with a rented flat and a farmhouse that may become an agriturismo.
+
+Every concept has a **demo account switch** in the user menu ("Prova come un altro account"): log in as Luca, the
+shared Casa account or the company account and see what each one can and cannot see.
 
 Tour videos and screenshots are generated, not committed:
-`node /mnt/Data/projects/devos/skills/redesign/scripts/tour.mjs design/concepts design/.shots` (needs `NODE_DIR`
-pointing at `src-ui/` and, on this machine, `CHROME=/usr/bin/brave`). Output: `design/.shots/<slug>/tour.mp4`,
-`*-desktop.png`, `home-mobile.png`. Last run (2026-11-16): all three tours pass with 0 problems; every inner screen
-checked at 390 px without horizontal overflow.
+`NODE_DIR=src-ui CHROME=/usr/bin/brave node /mnt/Data/projects/devos/skills/redesign/scripts/tour.mjs design/concepts design/.shots`.
+Output: `design/.shots/<slug>/tour.mp4` (converted from `tour.webm`), `*-desktop.png`, `home-mobile.png`. Last run
+(2026-11-16): all three tours pass with 0 problems; every main screen checked at 390 px without horizontal overflow.
 
-## A — `tasks` ("Casa"): organised by task — familiar
+The first round (household-only concepts `tasks`, `rooms`, `search`) is in commit `beb79b7b2`; these three replace it.
 
-- **Structure**: sidebar with four everyday entries — Home, Da archiviare (to file, with a counter), Archivio, Aggiungi
-  — plus one Impostazioni entry. Settings are grouped "Per tutti" (appearance, family), "Organizzazione" (categories
-  and senders, automations) and "Tecnico" (advanced, status and logs, share links). On a phone the sidebar becomes a
-  bottom tab bar.
-- **Main flow**: Home shows "5 documenti nuovi da archiviare" → a review screen with queue, large preview and a
-  short form whose fields are pre-filled and marked as suggested (uncertain ones in orange) → "Conferma e avanti".
-  Finding happens in Archivio: one search box, three plain filters (category, sender, year) and "Altri filtri" for
-  the rest; list or preview grid; a selection bar for bulk actions.
-- **Look**: calm and light, a teal accent, system font, rounded cards. Its tokens map directly onto Bootstrap
-  variables.
+## A — `spaces` ("Spazi"): split by visibility — familiar
 
-## B — `rooms` ("Schedario"): organised by life area — middle
+- **Structure**: a sidebar switcher **Tutto · Solo mio · Famiglia · Società** (only what the account may see), then
+  the same task navigation in every space: Home, Da archiviare, Archivio, Scadenze, Aggiungi; Impostazioni at the
+  bottom. The accent colour follows the space. The Società home shows the **fiscal year checklist** with a
+  "Fascicolo 2026" download, the **properties** (Via Mazzini, Casale) and the company categories. On a phone the
+  switcher becomes chips at the top and the sidebar a bottom bar.
+- **Main flow**: "Da archiviare" asks **"Chi lo vede?"** first (three big choices with plain explanations), then
+  title, date, sender, category and, for the company, the property. When unsure it says why (a Via Mazzini bank
+  receipt that came from the home scanner).
+- **Accounts**: Impostazioni → "Persone e accessi": the three levels explained, every account with two switches
+  (Famiglia, Società), "Crea account" with three types (personal, shared home, company), and the "no ownerless
+  documents" safety rule.
+- **Look**: calm and light, system font, one colour per space (violet Mio, teal Famiglia, blue Società).
 
-- **Structure**: no sidebar. The home page is a cabinet of binders (Casa, Auto, Salute, Banca e tasse, Lavoro,
-  Scuola, Acquisti e garanzie) with an inbox tray of new documents on top. A binder lists documents by year, by
-  sender or by type. A document opens as a sheet in its binder with an "index card" (Cartellino / Note / Altro).
-  Settings are "il retro dello schedario", reached from the avatar menu.
-- **Main flow**: "Sistemali ora" → "In quale raccoglitore va?": choose a binder tile, with the suggested one
-  preselected, check the index card, then "Metti in Casa". Finding works by browsing binders or with the global
-  search, whose results are grouped by binder.
-- **Look**: warm paper texture, serif headings, one colour per area, tactile cards with rotated sheets in the tray.
+## B — `holdings` ("Patrimonio"): organised by what you own and do — middle
 
-## C — `search` ("Trova"): search-first — radical
+- **Structure**: no sidebar; the home is a **map** in three zones: **Persone** (your private folder; other people's
+  are shown locked), **Casa e famiglia** (binders per area) and **La società** (one large card per property or
+  activity, plus binders for Fisco, Banca, Soci e atti, Contratti, Fornitori). A property opens on its key facts
+  (address, tenant, rent, next tax) and its documents by topic, year or sender.
+- **Main flow**: "Sistemali ora" → **"Dove va?"**: pick a place grouped by La società / Casa e famiglia / Solo per me;
+  the place decides who sees it, and a line says so in words ("In Casa lo vedrà: tutta la famiglia").
+- **Accounts**: Impostazioni → "Persone e accessi" lists accounts with their levels; adding a property or a future
+  activity (the agriturismo) is one button on the map.
+- **Look**: warm paper, serif headings, tactile binders and property cards.
 
-- **Structure**: one big box and nothing else: no sidebar, no menu of sections. Under the empty box: what needs
-  attention (new documents, bills to pay), recent documents and saved searches. Results appear as you type, with
-  automatic filter chips (area, year). A document opens as an overlay on top of the results. Typing "cestino",
-  "impostazioni" or "aggiungi" offers those places as commands. Settings are one searchable page.
-- **Main flow**: "5 nuovi da sistemare" → one card per document, written as a sentence ("È una Bolletta di Enel
-  Energia del 12 novembre 2026, € 87,40 da pagare entro il 2 dicembre. La metto in Casa."). Click a word to change
-  it; press Enter to confirm or → to skip. The "Chiedi" mode answers questions and cites the documents it used.
-- **Look**: monochrome ink with one electric violet accent, very large type, plenty of white space.
+## C — `finder` ("Trova"): one archive, one search — radical
+
+- **Structure**: one big search box over everything the account may see. **Lenses** under it (Tutto · Solo mio ·
+  Famiglia · Società, with counts) and a visibility badge on every result. The company year is a generated
+  **fascicolo** ("Società 2026": what is missing, everything by category, ZIP or expiring link for the accountant).
+  Typing "persone", "cestino" or "fascicolo" offers those places. Settings are one searchable page.
+- **Main flow**: one card per new document written as a sentence that includes visibility: "… Va in Casa, e la vede
+  **tutta la famiglia**." Click any word to change it; Enter confirms. "Chiedi" answers questions using only the
+  documents the account may see, and says so when it cannot answer.
+- **Look**: monochrome ink, one violet accent, very large type.
 
 ## Recommendation
 
-**A as the backbone, borrowing two ideas.**
+**A (Spazi) as the backbone, with two borrowings:**
 
-- From B: the area tiles as the entry to Archivio, for family members who browse instead of typing.
-- From C: the confirmation sentence in the review screen, which is the quickest to read for people who do not know
-  the vocabulary.
+- from B, **properties as first-class folders** inside the Società space (already on A's Società home), so the
+  company can grow into rentals and the agriturismo by adding a property or activity;
+- from C, the **yearly fascicolo** for the accountant and the **visibility sentence** in the filing step.
 
-Why A: it fixes the main complaint (complexity) by cutting the navigation from about 20 entries to 4 + 1 and adding
-the missing "to file" step. Every one of its screens maps onto an existing route and component (dashboard, document
-list with a fixed inbox filter, document detail, settings), so it is the cheapest to build and to keep merged with
-upstream. B needs a "one main tag per area" convention and new routes. C changes the shell the most and depends on
-search quality for everything, browsing included.
+Why A: the user's core need is "this is private, this is the family's, this is the company's" for people who are
+not used to such software. A makes that the first thing you see (the switcher) and the first question when filing,
+in plain words. Every A screen maps onto an existing route and component (dashboard, document list with a fixed
+filter per space, document detail, settings, users and groups), so it is the cheapest to build and to keep merged
+with upstream. B needs more new screens and a property convention to maintain; C makes visibility feel like a filter
+rather than a place, which is weaker for the separation the user asked for.
 
 ## What is fake
 
-- All data lives in memory and resets on reload. Search is a plain substring match (the product would use Tantivy).
-- Download, print, share, email, PDF editing, permissions, rule editing, reprocessing and logout show a "Demo — …"
-  message.
-- Upload is simulated: it always adds the same sample document to the inbox.
-- The "Chiedi" answers in C are canned for three question types; in the product they would come from the AI chat
-  (`src/paperless_ai/`) when it is enabled.
-- Settings switches and selects change nothing.
-- No login and no real permissions: the user is always "Marco".
+- All data lives in memory and resets on reload; search is a plain substring match (the product would use Tantivy).
+- The account switch is a demo shortcut: in the product each person logs in with their own account.
+- Visibility is enforced in the prototypes by a simple rule (`UTIL.canSee` in `data.js`); in the product it is
+  owners, groups and object permissions (see `design/ia.md` §2).
+- Download, print, share, email, PDF editing, per-person permissions, rule editing, account creation and logout show
+  a "Demo — …" message. Upload is simulated and always adds the same sample document.
+- "Chiedi" answers in C are canned for a few question types.
+- The fiscal-year checklist (A) and the "missing" list of the fascicolo (C) are hand-written; in the product they
+  would come from saved views or a small rule set.

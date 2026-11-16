@@ -1,22 +1,39 @@
-// Demo data shared by the three concepts: a household archive (Italian family, 3 members).
+// Demo data shared by the concepts: one family (3 people) and its holding partnership "Saffi Patrimoni s.s.".
 // Hand-written: no local instance with real data was available. Copied into each concept folder.
+// Visibility: vis = 'me' (owner only) | 'family' (group Famiglia) | 'company' (group Società).
 window.DEMO = (() => {
 	const users = [
-		{ id: 1, name: 'Marco', initials: 'MR', role: 'Amministratore', color: '#2f6f8f' },
-		{ id: 2, name: 'Giulia', initials: 'GB', role: 'Membro', color: '#b5543a' },
-		{ id: 3, name: 'Luca', initials: 'LR', role: 'Solo lettura', color: '#5b8a3c' },
+		{ id: 'marco', name: 'Marco', initials: 'MR', kind: 'Personale', family: true, company: true, admin: true, color: '#2f6f8f' },
+		{ id: 'giulia', name: 'Giulia', initials: 'GB', kind: 'Personale', family: true, company: true, color: '#b5543a' },
+		{ id: 'luca', name: 'Luca', initials: 'LR', kind: 'Personale', family: true, company: false, color: '#5b8a3c' },
+		{ id: 'casa', name: 'Casa', initials: 'CA', kind: 'Condiviso', family: true, company: false, shared: true, color: '#8a6b4f', note: 'Per chi non ha un account suo' },
+		{ id: 'contabilita', name: 'Società — contabilità', initials: 'SP', kind: 'Aziendale', family: false, company: true, color: '#3d3a8f', note: 'Solo documenti della società' },
 	]
-	// Areas = top-level tags in the "rooms" concept, categories elsewhere.
+	const spaces = [
+		{ id: 'me', name: 'Solo mio', short: 'Mio', icon: 'lock', color: '#7a5af5', desc: 'Lo vedi solo tu' },
+		{ id: 'family', name: 'Famiglia', short: 'Famiglia', icon: 'home', color: '#17786a', desc: 'Lo vede tutta la famiglia' },
+		{ id: 'company', name: 'Società', short: 'Società', icon: 'building', color: '#2c4c9c', desc: 'Lo vede chi ha accesso alla società' },
+	]
 	const areas = [
-		{ id: 'casa', name: 'Casa', icon: 'home', color: '#c9813a', desc: 'Utenze, condominio, mutuo, manutenzioni' },
-		{ id: 'auto', name: 'Auto', icon: 'car', color: '#3b6ea5', desc: 'Assicurazione, bollo, tagliandi, multe' },
-		{ id: 'salute', name: 'Salute', icon: 'heart', color: '#c24d5c', desc: 'Referti, ricette, visite, vaccini' },
-		{ id: 'soldi', name: 'Banca e tasse', icon: 'bank', color: '#4f8a5b', desc: 'Estratti conto, 730, IMU, F24' },
-		{ id: 'lavoro', name: 'Lavoro', icon: 'briefcase', color: '#6b5ca5', desc: 'Buste paga, CU, contratti' },
-		{ id: 'scuola', name: 'Scuola', icon: 'book', color: '#c79a2b', desc: 'Pagelle, iscrizioni, mensa' },
-		{ id: 'acquisti', name: 'Acquisti e garanzie', icon: 'bag', color: '#8a6b4f', desc: 'Scontrini, garanzie, manuali' },
+		{ id: 'casa', space: 'family', name: 'Casa', icon: 'home', color: '#c9813a', desc: 'Utenze, condominio, mutuo, manutenzioni' },
+		{ id: 'auto', space: 'family', name: 'Auto', icon: 'car', color: '#3b6ea5', desc: 'Assicurazione, bollo, tagliandi, multe' },
+		{ id: 'salute', space: 'family', name: 'Salute', icon: 'heart', color: '#c24d5c', desc: 'Referti, ricette, visite, vaccini' },
+		{ id: 'soldi', space: 'family', name: 'Banca e tasse', icon: 'bank', color: '#4f8a5b', desc: 'Conti personali, 730, IMU prima casa' },
+		{ id: 'lavoro', space: 'family', name: 'Lavoro', icon: 'briefcase', color: '#6b5ca5', desc: 'Buste paga, CU, contratti' },
+		{ id: 'scuola', space: 'family', name: 'Scuola', icon: 'book', color: '#c79a2b', desc: 'Pagelle, iscrizioni, mensa' },
+		{ id: 'acquisti', space: 'family', name: 'Acquisti e garanzie', icon: 'bag', color: '#8a6b4f', desc: 'Scontrini, garanzie, manuali' },
+		{ id: 'fisco', space: 'company', name: 'Fisco', icon: 'calendar', color: '#2c4c9c', desc: 'Dichiarazioni, F24, IMU, registrazioni' },
+		{ id: 'banca_soc', space: 'company', name: 'Banca della società', icon: 'bank', color: '#2f7d6d', desc: 'Estratti conto, contabili, bonifici' },
+		{ id: 'immobili', space: 'company', name: 'Immobili', icon: 'building', color: '#a0522d', desc: 'Rogiti, catasto, certificati, lavori' },
+		{ id: 'soci', space: 'company', name: 'Soci e atti', icon: 'users', color: '#5a4a9c', desc: 'Atto costitutivo, visure, verbali' },
+		{ id: 'contratti', space: 'company', name: 'Contratti e polizze', icon: 'file', color: '#7a6a2f', desc: 'Locazioni, assicurazioni, utenze' },
+		{ id: 'fornitori', space: 'company', name: 'Fornitori e spese', icon: 'bag', color: '#8c4a6a', desc: 'Fatture ricevute, preventivi' },
 	]
-	const types = ['Bolletta', 'Fattura', 'Ricevuta', 'Contratto', 'Referto', 'Ricetta', 'Estratto conto', 'Dichiarazione', 'Busta paga', 'Polizza', 'Pagella', 'Garanzia', 'Comunicazione', 'Manuale']
+	const properties = [
+		{ id: 'mazzini', name: 'Appartamento Via Mazzini 22', short: 'Via Mazzini', desc: 'Bologna · affittato da marzo 2026', icon: 'building', color: '#a0522d' },
+		{ id: 'casale', name: 'Casale di Monteveglio', short: 'Casale', desc: 'Da ristrutturare · idea agriturismo', icon: 'home', color: '#6f7d2f' },
+	]
+	const types = ['Bolletta', 'Fattura', 'Ricevuta', 'Contratto', 'Referto', 'Ricetta', 'Estratto conto', 'Dichiarazione', 'Busta paga', 'Polizza', 'Pagella', 'Garanzia', 'Comunicazione', 'Manuale', 'Atto', 'Visura', 'Verbale', 'Modello F24', 'Contabile bancaria', 'Certificato', 'Preventivo', 'Relazione']
 	const d = (id, title, date, added, from, type, area, extra = {}) => ({
 		id,
 		title,
@@ -25,6 +42,8 @@ window.DEMO = (() => {
 		from,
 		type,
 		area,
+		vis: 'family',
+		prop: null,
 		tags: [],
 		inbox: false,
 		amount: null,
@@ -39,61 +58,60 @@ window.DEMO = (() => {
 		...extra,
 	})
 	const documents = [
-		// To file (inbox): suggestions not confirmed yet
-		d(101, 'Bolletta luce settembre–ottobre 2026', '2026-11-12', '2026-11-14', 'Enel Energia', 'Bolletta', 'casa', { inbox: true, amount: 87.4, due: '2026-12-02', paid: false, pages: 4, tags: ['luce'], source: 'Email di Giulia', content: 'Fattura n. 004512987 — Periodo 01/09/2026–31/10/2026 — Consumo 412 kWh — Totale da pagare € 87,40 entro il 02/12/2026 — POD IT001E12345678', confidence: 'alta' }),
-		d(102, 'Referto analisi del sangue', '2026-11-10', '2026-11-13', 'Laboratorio Analisi San Marco', 'Referto', 'salute', { inbox: true, pages: 3, owner: 'Giulia', source: 'Scanner di casa', content: 'Paziente: Giulia B. — Emocromo completo — Colesterolo totale 182 mg/dL — Glicemia 88 mg/dL — Valori nella norma', confidence: 'media' }),
-		d(103, 'Scontrino lavatrice Bosch Serie 6', '2026-11-08', '2026-11-13', 'MediaWorld', 'Ricevuta', 'acquisti', { inbox: true, amount: 549, pages: 1, tags: ['garanzia'], source: 'Foto dal telefono', content: 'MediaWorld Bologna — Lavatrice Bosch WGG244A9IT — € 549,00 — Garanzia 2 anni + 3 anni estensione — 08/11/2026', confidence: 'alta' }),
-		d(104, 'Avviso di pagamento TARI 2026', '2026-11-05', '2026-11-12', 'Comune di Bologna', 'Comunicazione', 'casa', { inbox: true, amount: 214, due: '2026-12-16', paid: false, pages: 2, source: 'Scanner di casa', content: 'Tassa sui rifiuti anno 2026 — Utenza domestica — 2 rate — Prima rata € 107,00 scadenza 16/12/2026 — Modello F24 allegato', confidence: 'bassa' }),
-		d(105, 'Comunicazione scuola uscita didattica', '2026-11-11', '2026-11-12', 'Liceo Righi', 'Comunicazione', 'scuola', { inbox: true, amount: 35, due: '2026-11-25', paid: false, owner: 'Luca', source: 'Email di Marco', content: 'Uscita didattica al Museo della Scienza di Milano — classe 3B — quota € 35,00 da versare entro il 25/11/2026', confidence: 'media' }),
-		// Archive
-		d(1, 'Bolletta gas luglio–agosto 2026', '2026-09-08', '2026-09-10', 'Hera Comm', 'Bolletta', 'casa', { amount: 42.15, due: '2026-09-30', paid: true, pages: 4, tags: ['gas'], content: 'Consumo 38 Smc — Totale € 42,15 — Addebito SEPA' }),
-		d(2, 'Bolletta acqua 2° trimestre 2026', '2026-08-02', '2026-08-04', 'Hera Comm', 'Bolletta', 'casa', { amount: 63.8, due: '2026-08-31', paid: true, pages: 2, tags: ['acqua'] }),
-		d(3, 'Fattura internet fibra ottobre 2026', '2026-10-01', '2026-10-02', 'TIM', 'Fattura', 'casa', { amount: 29.9, paid: true, pages: 2, tags: ['internet'] }),
-		d(4, 'Rata mutuo — piano di ammortamento 2026', '2026-01-15', '2026-01-20', 'Intesa Sanpaolo', 'Contratto', 'casa', { pages: 6, tags: ['mutuo'], asn: 112, content: 'Mutuo ipotecario n. 0123/456 — rata mensile € 640,00 — tasso fisso 2,9%' }),
-		d(5, 'Verbale assemblea condominiale', '2026-06-20', '2026-06-25', 'Amministrazione Condominio Via Saffi 14', 'Comunicazione', 'casa', { pages: 5, content: 'Approvato rifacimento facciata — quota a carico € 1.850,00 in 4 rate' }),
-		d(6, 'Manutenzione caldaia 2026', '2026-10-14', '2026-10-15', 'Termoidraulica Rossi', 'Fattura', 'casa', { amount: 110, paid: true, tags: ['caldaia'], content: 'Controllo fumi e pulizia caldaia Vaillant ecoTEC — prossimo controllo ottobre 2027' }),
-		d(7, 'Polizza RC auto Panda 2026–2027', '2026-03-01', '2026-03-02', 'UnipolSai', 'Polizza', 'auto', { amount: 412, due: '2027-03-01', paid: true, pages: 8, tags: ['panda'], asn: 87, content: 'Targa GF 123 AB — Fiat Panda — scadenza 01/03/2027 — massimale € 6.450.000' }),
-		d(8, 'Bollo auto Panda 2026', '2026-04-10', '2026-04-10', 'ACI', 'Ricevuta', 'auto', { amount: 168.42, paid: true, tags: ['panda'] }),
-		d(9, 'Tagliando 60.000 km', '2026-05-22', '2026-05-23', 'Officina Bertoni', 'Fattura', 'auto', { amount: 285, paid: true, pages: 2, tags: ['panda'], content: 'Sostituzione olio, filtri, pastiglie anteriori — km 60.214' }),
-		d(10, 'Revisione auto Panda', '2025-11-03', '2025-11-03', 'Centro Revisioni Emilia', 'Ricevuta', 'auto', { amount: 79, paid: true, due: '2027-11-03', tags: ['panda'] }),
+		// ---- To file (inbox): suggested values, not confirmed yet
+		d(101, 'Bolletta luce settembre–ottobre 2026', '2026-11-12', '2026-11-14', 'Enel Energia', 'Bolletta', 'casa', { inbox: true, amount: 87.4, due: '2026-12-02', paid: false, pages: 4, tags: ['luce'], source: 'Email di famiglia', confidence: 'alta', content: 'Fattura n. 004512987 — Periodo 01/09/2026–31/10/2026 — Consumo 412 kWh — Totale da pagare € 87,40 entro il 02/12/2026' }),
+		d(102, 'Referto analisi del sangue', '2026-11-10', '2026-11-13', 'Laboratorio Analisi San Marco', 'Referto', 'salute', { inbox: true, vis: 'me', owner: 'Giulia', pages: 3, source: 'Caricato da Giulia', confidence: 'media', content: 'Paziente: Giulia B. — Emocromo completo — Valori nella norma' }),
+		d(103, 'Scontrino lavatrice Bosch', '2026-11-08', '2026-11-13', 'MediaWorld', 'Ricevuta', 'acquisti', { inbox: true, amount: 549, tags: ['garanzia'], source: 'Foto dal telefono', confidence: 'alta', content: 'MediaWorld Bologna — Lavatrice Bosch WGG244A9IT — € 549,00 — Garanzia 2 anni' }),
+		d(104, 'Avviso di pagamento TARI 2026', '2026-11-05', '2026-11-12', 'Comune di Bologna', 'Comunicazione', 'casa', { inbox: true, amount: 214, due: '2026-12-16', paid: false, pages: 2, source: 'Scanner di casa', confidence: 'media', content: 'Tassa sui rifiuti anno 2026 — Utenza domestica Via Saffi 14 — Prima rata € 107,00 entro il 16/12/2026' }),
+		d(201, 'Fattura commercialista — 3° trimestre 2026', '2026-11-09', '2026-11-12', 'Studio Neri Commercialisti', 'Fattura', 'fornitori', { inbox: true, vis: 'company', amount: 610, due: '2026-11-30', paid: false, source: 'Email della società', confidence: 'alta', content: 'Fattura n. 2026/418 — Tenuta contabilità 3° trimestre — Imponibile € 500,00 — IVA 22% € 110,00' }),
+		d(202, 'F24 saldo IMU 2026 — Via Mazzini', '2026-11-11', '2026-11-12', 'Studio Neri Commercialisti', 'Modello F24', 'fisco', { inbox: true, vis: 'company', prop: 'mazzini', amount: 1240, due: '2026-12-16', paid: false, pages: 2, source: 'Email della società', confidence: 'alta', content: 'Saldo IMU 2026 — Immobile Via Mazzini 22, Bologna — Codice tributo 3918 — Scadenza 16/12/2026' }),
+		d(203, 'Accredito canone novembre', '2026-11-05', '2026-11-11', 'Banca di Bologna', 'Contabile bancaria', 'banca_soc', { inbox: true, vis: 'company', prop: 'mazzini', amount: 950, source: 'Scanner di casa', confidence: 'bassa', content: 'Bonifico in entrata — Ordinante: Conti Elena — Causale: canone novembre Via Mazzini 22 — € 950,00' }),
+		// ---- Family, filed
+		d(1, 'Bolletta gas luglio–agosto 2026', '2026-09-08', '2026-09-10', 'Hera Comm', 'Bolletta', 'casa', { amount: 42.15, paid: true, pages: 4, tags: ['gas'], content: 'Consumo 38 Smc — Totale € 42,15 — Addebito SEPA' }),
+		d(3, 'Fattura internet fibra ottobre 2026', '2026-10-01', '2026-10-02', 'TIM', 'Fattura', 'casa', { amount: 29.9, paid: true, pages: 2 }),
+		d(4, 'Mutuo prima casa — piano di ammortamento 2026', '2026-01-15', '2026-01-20', 'Intesa Sanpaolo', 'Contratto', 'casa', { pages: 6, asn: 112, content: 'Mutuo ipotecario n. 0123/456 — rata mensile € 640,00 — tasso fisso 2,9%', notes: [{ who: 'Marco', when: '2026-01-20', text: 'Rinegoziato a gennaio: rata scesa da 690 a 640 €.' }] }),
+		d(6, 'Manutenzione caldaia 2026', '2026-10-14', '2026-10-15', 'Termoidraulica Rossi', 'Fattura', 'casa', { amount: 110, paid: true, tags: ['caldaia'], content: 'Controllo fumi e pulizia caldaia — prossimo controllo ottobre 2027' }),
+		d(7, 'Polizza RC auto Panda 2026–2027', '2026-03-01', '2026-03-02', 'UnipolSai', 'Polizza', 'auto', { amount: 412, due: '2027-03-01', paid: true, pages: 8, asn: 87, content: 'Targa GF 123 AB — Fiat Panda — scadenza 01/03/2027', notes: [{ who: 'Giulia', when: '2026-03-02', text: 'Chiedere preventivo anche ad Allianz prima del rinnovo.' }] }),
+		d(9, 'Tagliando 60.000 km', '2026-05-22', '2026-05-23', 'Officina Bertoni', 'Fattura', 'auto', { amount: 285, paid: true, pages: 2 }),
+		d(30, 'Multa divieto di sosta', '2026-10-21', '2026-10-24', 'Polizia Locale Bologna', 'Comunicazione', 'auto', { amount: 42, due: '2026-11-20', paid: false, content: 'Verbale n. 77812/V — riduzione 30% se pagato entro 5 giorni' }),
 		d(11, 'Libretto vaccinazioni Luca', '2012-05-04', '2025-02-11', 'AUSL Bologna', 'Referto', 'salute', { pages: 4, owner: 'Luca', asn: 3 }),
-		d(12, 'Visita oculistica Marco', '2026-02-17', '2026-02-18', 'Studio Oculistico Dr.ssa Ferri', 'Referto', 'salute', { amount: 120, paid: true, content: 'Miopia OD -1,75 OS -2,00 — controllo tra 12 mesi' }),
-		d(13, 'Ricetta occhiali', '2026-02-17', '2026-02-18', 'Studio Oculistico Dr.ssa Ferri', 'Ricetta', 'salute', {}),
-		d(14, 'Fattura dentista — igiene', '2026-07-08', '2026-07-09', 'Studio Dentistico Valli', 'Fattura', 'salute', { amount: 90, paid: true, owner: 'Giulia', tags: ['detraibile'] }),
-		d(15, 'Dichiarazione 730/2026 (redditi 2025)', '2026-06-12', '2026-06-15', 'CAF ACLI', 'Dichiarazione', 'soldi', { pages: 14, asn: 140, tags: ['tasse'], content: 'Modello 730/2026 — rimborso a credito € 412,00 in busta paga di luglio' }),
-		d(16, 'F24 IMU acconto 2026', '2026-06-16', '2026-06-16', 'Agenzia delle Entrate', 'Ricevuta', 'soldi', { amount: 0, paid: true, tags: ['tasse'], content: 'Abitazione principale — esente — box auto € 48,00' }),
-		d(17, 'Estratto conto ottobre 2026', '2026-11-03', '2026-11-04', 'Intesa Sanpaolo', 'Estratto conto', 'soldi', { pages: 3 }),
-		d(18, 'Estratto conto settembre 2026', '2026-10-03', '2026-10-04', 'Intesa Sanpaolo', 'Estratto conto', 'soldi', { pages: 3 }),
-		d(19, 'Certificazione Unica 2026', '2026-03-12', '2026-03-14', "Ospedale Sant'Orsola", 'Dichiarazione', 'lavoro', { owner: 'Giulia', pages: 4, tags: ['tasse'] }),
-		d(20, 'Busta paga ottobre 2026 — Giulia', '2026-10-27', '2026-10-28', "Ospedale Sant'Orsola", 'Busta paga', 'lavoro', { owner: 'Giulia', amount: 1984.3, pages: 2 }),
-		d(21, 'Busta paga ottobre 2026 — Marco', '2026-10-27', '2026-10-28', 'Studio Tecnico Ingegneria Alfa', 'Busta paga', 'lavoro', { amount: 2140.55, pages: 2 }),
-		d(22, 'Contratto di lavoro Marco', '2019-09-01', '2024-01-05', 'Studio Tecnico Ingegneria Alfa', 'Contratto', 'lavoro', { pages: 9, asn: 21 }),
+		d(15, 'Dichiarazione 730/2026 — Marco e Giulia', '2026-06-12', '2026-06-15', 'CAF ACLI', 'Dichiarazione', 'soldi', { pages: 14, asn: 140, content: 'Modello 730/2026 congiunto — rimborso € 412,00 in busta paga di luglio' }),
+		d(17, 'Estratto conto famiglia ottobre 2026', '2026-11-03', '2026-11-04', 'Intesa Sanpaolo', 'Estratto conto', 'soldi', { pages: 3 }),
 		d(23, 'Pagella primo quadrimestre 2025/26', '2026-02-06', '2026-02-07', 'Liceo Righi', 'Pagella', 'scuola', { owner: 'Luca', pages: 2 }),
-		d(24, 'Iscrizione mensa e trasporto 2026/27', '2026-07-01', '2026-07-01', 'Comune di Bologna', 'Ricevuta', 'scuola', { amount: 120, paid: true, owner: 'Luca' }),
-		d(25, 'Garanzia frigorifero Samsung', '2024-12-20', '2024-12-21', 'Unieuro', 'Garanzia', 'acquisti', { amount: 899, due: '2026-12-20', pages: 2, tags: ['garanzia'], content: 'Garanzia legale 24 mesi — scadenza 20/12/2026' }),
-		d(26, 'Manuale caldaia Vaillant ecoTEC', '2018-03-01', '2023-11-09', 'Vaillant', 'Manuale', 'acquisti', { pages: 48, tags: ['caldaia'] }),
-		d(27, 'Scontrino portatile Lenovo', '2025-09-02', '2025-09-02', 'Amazon', 'Ricevuta', 'acquisti', { amount: 749, due: '2027-09-02', tags: ['garanzia'] }),
-		d(28, 'Bolletta luce luglio–agosto 2026', '2026-09-11', '2026-09-12', 'Enel Energia', 'Bolletta', 'casa', { amount: 102.6, paid: true, pages: 4, tags: ['luce'] }),
-		d(29, 'Bolletta luce maggio–giugno 2026', '2026-07-10', '2026-07-12', 'Enel Energia', 'Bolletta', 'casa', { amount: 74.2, paid: true, pages: 4, tags: ['luce'] }),
-		d(30, 'Multa divieto di sosta', '2026-10-21', '2026-10-24', 'Polizia Locale Bologna', 'Comunicazione', 'auto', { amount: 42, due: '2026-11-20', paid: false, tags: ['panda'], content: 'Verbale n. 77812/V — riduzione 30% se pagato entro 5 giorni' }),
+		d(25, 'Garanzia frigorifero Samsung', '2024-12-20', '2024-12-21', 'Unieuro', 'Garanzia', 'acquisti', { amount: 899, due: '2026-12-20', tags: ['garanzia'], content: 'Garanzia legale 24 mesi — scadenza 20/12/2026' }),
+		// ---- Private ("Solo mio")
+		d(12, 'Visita oculistica', '2026-02-17', '2026-02-18', 'Studio Oculistico Dr.ssa Ferri', 'Referto', 'salute', { vis: 'me', amount: 120, paid: true, content: 'Miopia OD -1,75 OS -2,00 — controllo tra 12 mesi' }),
+		d(21, 'Busta paga ottobre 2026 — Marco', '2026-10-27', '2026-10-28', 'Studio Tecnico Alfa', 'Busta paga', 'lavoro', { vis: 'me', amount: 2140.55, pages: 2 }),
+		d(22, 'Contratto di lavoro Marco', '2019-09-01', '2024-01-05', 'Studio Tecnico Alfa', 'Contratto', 'lavoro', { vis: 'me', pages: 9, asn: 21 }),
+		d(14, 'Fattura dentista — igiene', '2026-07-08', '2026-07-09', 'Studio Dentistico Valli', 'Fattura', 'salute', { vis: 'me', owner: 'Giulia', amount: 90, paid: true }),
+		d(20, 'Busta paga ottobre 2026 — Giulia', '2026-10-27', '2026-10-28', "Ospedale Sant'Orsola", 'Busta paga', 'lavoro', { vis: 'me', owner: 'Giulia', amount: 1984.3, pages: 2 }),
+		d(24, 'Diario di bordo patente', '2026-09-15', '2026-09-15', 'Autoscuola Emilia', 'Ricevuta', 'auto', { vis: 'me', owner: 'Luca', amount: 350, paid: true }),
+		// ---- Company ("Società")
+		d(211, 'Atto costitutivo Saffi Patrimoni s.s.', '2019-04-10', '2023-11-02', 'Notaio Dott. Lanzi', 'Atto', 'soci', { vis: 'company', pages: 18, asn: 1, content: 'Società semplice — oggetto: gestione del patrimonio immobiliare dei soci — soci: Marco R. 50%, Giulia B. 50%' }),
+		d(212, 'Visura camerale 2026', '2026-02-03', '2026-02-03', 'Camera di Commercio di Bologna', 'Visura', 'soci', { vis: 'company', pages: 3 }),
+		d(213, 'Verbale assemblea soci — rendiconto 2025', '2026-04-28', '2026-04-29', 'Saffi Patrimoni s.s.', 'Verbale', 'soci', { vis: 'company', pages: 2, content: 'Approvato il rendiconto 2025 — utile ripartito al 50% tra i soci' }),
+		d(214, 'Modello Redditi SP 2026 (anno 2025)', '2026-09-30', '2026-10-01', 'Studio Neri Commercialisti', 'Dichiarazione', 'fisco', { vis: 'company', pages: 22, asn: 9, content: 'Dichiarazione dei redditi società di persone — redditi fondiari Via Mazzini — imputazione ai soci' }),
+		d(215, 'F24 acconto IMU 2026 — Via Mazzini', '2026-06-16', '2026-06-16', 'Agenzia delle Entrate', 'Modello F24', 'fisco', { vis: 'company', prop: 'mazzini', amount: 1240, paid: true }),
+		d(216, 'Contratto di locazione Via Mazzini 22', '2026-03-01', '2026-03-03', 'Conti Elena', 'Contratto', 'contratti', { vis: 'company', prop: 'mazzini', pages: 12, asn: 2, due: '2030-02-28', content: 'Locazione 4+4 — canone mensile € 950,00 — deposito cauzionale € 2.850,00 — decorrenza 01/03/2026' }),
+		d(217, 'Registrazione contratto di locazione', '2026-03-20', '2026-03-21', 'Agenzia delle Entrate', 'Ricevuta', 'fisco', { vis: 'company', prop: 'mazzini', amount: 228, paid: true }),
+		d(218, 'Rogito acquisto Via Mazzini 22', '2021-06-15', '2023-11-02', 'Notaio Dott. Lanzi', 'Atto', 'immobili', { vis: 'company', prop: 'mazzini', pages: 32, asn: 4 }),
+		d(219, 'Certificato energetico Via Mazzini (classe D)', '2021-05-20', '2023-11-02', 'Ing. Fabbri', 'Certificato', 'immobili', { vis: 'company', prop: 'mazzini', due: '2031-05-20' }),
+		d(224, 'Polizza fabbricato Via Mazzini', '2026-01-31', '2026-02-01', 'Reale Mutua', 'Polizza', 'contratti', { vis: 'company', prop: 'mazzini', amount: 380, due: '2027-01-31', paid: true }),
+		d(225, 'Fattura idraulico Via Mazzini', '2026-08-19', '2026-08-20', 'Termoidraulica Rossi', 'Fattura', 'fornitori', { vis: 'company', prop: 'mazzini', amount: 230, paid: true }),
+		d(220, 'Visura catastale Casale di Monteveglio', '2025-10-08', '2025-10-08', 'Agenzia delle Entrate — Territorio', 'Visura', 'immobili', { vis: 'company', prop: 'casale', pages: 4 }),
+		d(221, 'Preventivo ristrutturazione casale', '2026-09-12', '2026-09-14', 'Edilizia Colli Bolognesi', 'Preventivo', 'fornitori', { vis: 'company', prop: 'casale', amount: 184000, pages: 6, content: 'Rifacimento tetto e consolidamento — impianti — 6 camere con bagno' }),
+		d(222, 'Studio di fattibilità agriturismo', '2026-10-02', '2026-10-05', 'Arch. Martina Sala', 'Relazione', 'immobili', { vis: 'company', prop: 'casale', pages: 15, content: 'Requisiti regionali agriturismo — connessione con attività agricola — stima costi e tempi' }),
+		d(223, 'Estratto conto società ottobre 2026', '2026-11-02', '2026-11-03', 'Banca di Bologna', 'Estratto conto', 'banca_soc', { vis: 'company', pages: 2 }),
 	]
-	documents.find((x) => x.id === 4).notes = [{ who: 'Marco', when: '2026-01-20', text: 'Rinegoziato a gennaio: rata scesa da 690 a 640 €.' }]
-	documents.find((x) => x.id === 7).notes = [{ who: 'Giulia', when: '2026-03-02', text: 'Chiedere preventivo anche a Allianz prima del rinnovo.' }]
-	for (const x of documents) {
-		if (!x.content) x.content = `${x.type} — ${x.from} — ${x.title}`
-	}
+	for (const x of documents) if (!x.content) x.content = `${x.type} — ${x.from} — ${x.title}`
 	const correspondents = [...new Set(documents.map((x) => x.from))].sort()
-	const savedSearches = [
-		{ name: 'Bollette da pagare', query: 'bollette non pagate' },
-		{ name: 'Spese mediche detraibili 2026', query: 'detraibile 2026' },
-		{ name: 'Garanzie attive', query: 'garanzia' },
-	]
 	const automations = [
-		{ name: 'Bollette Enel → Casa, luce', when: 'Arriva un documento da Enel Energia', then: 'Area Casa, tag luce, tipo Bolletta', on: true },
-		{ name: 'Email di Giulia', when: 'Nuova email con allegato PDF su giulia@…', then: 'Importa e metti in Da archiviare', on: true },
-		{ name: 'Scontrini → garanzia', when: 'Tipo Ricevuta con importo oltre 100 €', then: 'Aggiungi tag garanzia, scadenza +2 anni', on: false },
+		{ name: 'Email della società → Società', when: 'Arriva un allegato su società@…', then: 'Visibile alla società, da archiviare', on: true },
+		{ name: 'Studio Neri → Fisco', when: 'Documento da Studio Neri Commercialisti', then: 'Area Fisco, visibile alla società', on: true },
+		{ name: 'Bollette Enel → Casa', when: 'Documento da Enel Energia', then: 'Area Casa, famiglia, tipo Bolletta', on: true },
+		{ name: 'Contabili Banca di Bologna', when: 'Contabile bancaria con “Via Mazzini”', then: 'Immobile Via Mazzini, società', on: false },
 	]
-	return { users, areas, types, documents, correspondents, savedSearches, automations, today: '2026-11-16' }
+	return { users, spaces, areas, properties, types, documents, correspondents, automations, today: '2026-11-16', me: users[0] }
 })()
 
 window.UTIL = {
@@ -115,6 +133,26 @@ window.UTIL = {
 	area(id) {
 		return DEMO.areas.find((a) => a.id === id)
 	},
+	space(id) {
+		return DEMO.spaces.find((s) => s.id === id)
+	},
+	prop(id) {
+		return DEMO.properties.find((p) => p.id === id)
+	},
+	// What the current account may see: the core rule of the brief.
+	canSee(doc, user = DEMO.me) {
+		if (doc.vis === 'me') return doc.owner === user.name
+		if (doc.vis === 'family') return user.family
+		return user.company
+	},
+	visible() {
+		return DEMO.documents.filter((d) => this.canSee(d))
+	},
+	visBadge(doc, cls = 'vis') {
+		const s = this.space(doc.vis)
+		const label = doc.vis === 'me' ? (doc.owner === DEMO.me.name ? 'Solo mio' : `Solo di ${doc.owner}`) : s.name
+		return `<span class="${cls}" style="--v:${s.color}">${this.icon(s.icon, 13)} ${label}</span>`
+	},
 	doc(id) {
 		return DEMO.documents.find((x) => x.id === Number(id))
 	},
@@ -124,7 +162,7 @@ window.UTIL = {
 		const lines = doc.content.split(' — ')
 		return `<div class="paper${big ? ' paper-big' : ''}" aria-hidden="true">
       <div class="paper-head"><span class="paper-logo" style="background:${a.color}"></span><b>${this.esc(doc.from)}</b></div>
-      <div class="paper-addr">Famiglia R.<br>Via Saffi 14<br>40131 Bologna</div>
+      <div class="paper-addr">${doc.vis === 'company' ? 'Saffi Patrimoni s.s.' : 'Famiglia R.'}<br>Via Saffi 14<br>40131 Bologna</div>
       <div class="paper-title">${this.esc(doc.type)}</div>
       ${lines.map((l) => `<div class="paper-line">${this.esc(l)}</div>`).join('')}
       <div class="paper-bars"><i></i><i></i><i style="width:60%"></i><i></i><i style="width:40%"></i></div>
@@ -175,6 +213,12 @@ window.UTIL.icons = {
 	file: 'M6 3h8l4 4v14H6zM14 3v4h4',
 	mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
 	bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',
+	building: 'M4 21V5l8-3v19M12 8h8v13M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2M2 21h20',
+	key: 'M14 10a4 4 0 1 0-3.9 4H11v3h3v3h3v-3l-3-3.1z',
+	folder: 'M3 6h6l2 2h10v11H3z',
+	eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+	swap: 'M7 7h13l-3-3M17 17H4l3 3',
+	layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17l9 5 9-5',
 	lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
 	clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
 	list: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',

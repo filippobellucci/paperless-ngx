@@ -178,3 +178,54 @@ main { max-width: 1240px; margin: 0 auto; padding: 32px 40px 80px; outline: none
 .indexcard { background-image: none; }
 .indexcard dl { background-image: repeating-linear-gradient(transparent 0 27px, #d7e3ef 27px 28px); }
 @media (max-width: 640px) { .sort .paper-big, .doc .paper-big { max-width: 200px; font-size: 6px; } }
+
+/* ---- v2: map of the family's world, visibility ---- */
+.logo-mark { background: linear-gradient(90deg, #7a5af5 0 33%, #17786a 33% 66%, #2c4c9c 66%); }
+.vis { display: inline-flex; align-items: center; gap: 4px; font: 700 12px var(--sans); color: var(--v); background: color-mix(in srgb, var(--v) 13%, var(--surface)); padding: 2px 8px; border-radius: 99px; white-space: nowrap; vertical-align: middle; }
+.tray-item .vis { margin-top: 4px; }
+.zone { margin-top: 34px; }
+.zone-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; color: var(--v); border-bottom: 2px solid color-mix(in srgb, var(--v) 30%, transparent); padding-bottom: 8px; }
+.zone-head h2 { margin: 0; color: var(--text); }
+.zone-head span { margin-left: auto; }
+.people { display: flex; gap: 16px; flex-wrap: wrap; }
+.person { display: grid; justify-items: center; gap: 4px; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 22px; min-width: 150px; box-shadow: var(--shadow); }
+.person small { color: var(--muted); font-size: 12px; display: flex; gap: 4px; align-items: center; }
+.person.locked { opacity: .55; box-shadow: none; background: transparent; border-style: dashed; }
+.avatar.big { width: 52px; height: 52px; font-size: 16px; }
+.props { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-bottom: 22px; }
+.prop { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); text-align: left; }
+.prop:hover { transform: translateY(-2px); }
+.prop-art { height: 96px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: linear-gradient(160deg, var(--c), color-mix(in srgb, var(--c) 60%, #000)); }
+.prop h2 { font-size: 20px; margin: 0 0 2px; }
+.prop p { margin: 0; color: var(--muted); font-size: 14px; }
+.prop small { display: block; margin-top: 8px; font-weight: 600; font-size: 13px; }
+.prop.new { grid-template-columns: auto 1fr; border-style: dashed; box-shadow: none; background: transparent; color: var(--muted); }
+.prop.new small { font-weight: 400; }
+.band .onband .vis { background: rgba(255,255,255,.9); }
+.factsrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: -10px 0 28px; }
+.factsrow div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.factsrow small { display: block; color: var(--muted); font-size: 12px; }
+.visline { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.linkbtn { border: 0; background: none; padding: 0; color: #9b4a2c; text-decoration: underline; font-size: 13px; }
+.pickhead { display: flex; gap: 6px; align-items: center; color: var(--v); margin: 16px 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; }
+.pickhead:first-child { margin-top: 0; }
+.pick { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.pick button { padding: 10px 12px; font-size: 14px; }
+.warn { color: #a35a00; font-weight: 600; display: flex; gap: 6px; align-items: center; }
+.visnote { display: flex; gap: 8px; align-items: center; background: color-mix(in srgb, var(--v) 10%, var(--surface)); border-left: 4px solid var(--v); padding: 10px 12px; border-radius: 8px; margin: 16px 0 0; }
+.visnote .ico { color: var(--v); }
+.noteinput { flex: 1; font: inherit; padding: 6px 10px; border: 1px solid #e4dccd; border-radius: 8px; min-width: 0; }
+.line .acc { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.sheet h3 { margin-top: 14px; }
+.doc > *, .sort > *, .lower > * { min-width: 0; }
+@media (max-width: 640px) {
+  .props { grid-template-columns: 1fr; }
+  .prop { grid-template-columns: 64px 1fr; }
+  .prop-art { height: 64px; }
+  .person { min-width: 0; flex: 1 1 40%; padding: 12px; }
+  .zone-head { flex-wrap: wrap; }
+  .line { flex-wrap: wrap; }
+}
+.visnote { display: block; }
+.visnote .ico { vertical-align: -3px; margin-right: 4px; }
+@media (max-width: 640px) { .line .acc { order: 3; flex-basis: 100%; justify-content: flex-start; padding-left: 44px; } }

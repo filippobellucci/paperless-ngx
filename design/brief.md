@@ -1,60 +1,90 @@
-# Redesign brief: Paperless for household documents
+# Redesign brief: Paperless for a family and its holding partnership
 
-Request (2026-11-16): completely rethink the Paperless-ngx interface for household documents — structure, navigation
-and look. Answers come from the user; items marked **[decided by Claude]** were left to me.
+Request (2026-11-16): completely rethink the Paperless-ngx interface — structure, navigation and look — so that one
+private place holds both **personal/family documents** and **company documents** (taxes, invoices…), and stays
+intuitive for family members who are not used to this kind of software.
 
-## Users
+Revision 2 (same day): the first brief covered household documents only. The user then widened the scope to company
+documents; the first three concepts (commit `beb79b7b2`) were replaced. Items marked **[decided by Claude]** were left
+to me.
 
-- 2–3 members of one family. Mainly desktop; occasionally a phone.
-- Not everyone is used to this kind of software: the interface must be understandable without knowing Paperless
-  concepts.
-- Top three tasks **[decided by Claude]**, from what a household archive is for:
-  1. **Find a document quickly** ("the boiler warranty", "last year's 730 tax return", "Luca's vaccination record").
-  2. **File what just arrived**: check the title, date, sender and category Paperless guessed, fix them, done.
-  3. **Keep an eye on what matters**: upcoming deadlines and payments, and documents still to file.
+## Who and what
+
+- **The family**: 2–3 people, mainly on desktop, sometimes on a phone. Each member _may_ create their own account; it
+  is not mandatory.
+- **The company**: a partnership (_società di persone_) that manages the family's assets. In the future it may hold
+  rental properties or run an agriturismo, so the company side must grow from "a few tax papers" to "properties,
+  tenants, suppliers, bookings" without a redesign.
+- **Volume**: unknown. **[decided by Claude]** Design for a few hundred documents a year across both sides, with
+  structure that still works at a few thousand (search and year-based browsing, no long flat lists).
+- **Private by design**: only family members get in. No accountant or other outside account. Sharing with outsiders,
+  when needed, happens through expiring share links or downloads.
+
+## Accounts and visibility (the core of this brief)
+
+Every document has **one of three visibility levels**, shown in plain words everywhere:
+
+| Level        | Who sees it                      | Example                                |
+| ------------ | -------------------------------- | -------------------------------------- |
+| **Solo mio** | its owner only                   | Giulia's medical report                |
+| **Famiglia** | every family account             | electricity bill, car insurance        |
+| **Società**  | accounts enabled for the company | partnership tax return, property deeds |
+
+Accounts:
+
+- **Personal account** (optional, one per family member): sees their own "Solo mio" documents plus "Famiglia"; sees
+  "Società" only if enabled for the company.
+- **Shared family account** **[decided by Claude]**, for members without their own account: sees "Famiglia" only and
+  cannot own private documents.
+- **Company account**: an account enabled for the company. Either a family member's personal account with the
+  company switched on, or a separate login used only for company work (e.g. the partner who keeps the books).
+  **[decided by Claude]** Both are supported; the UI calls the switch "Accesso alla società".
+- New documents get a **default visibility** from where they come from (company mailbox → Società, scanner of a
+  person → Famiglia) and the person confirms or changes it while filing.
+
+## Top tasks **[decided by Claude]**
+
+1. **Find a document quickly**, personal or company, without knowing where it was filed.
+2. **File what just arrived**: confirm title, date, sender, category and **who can see it**.
+3. **Keep deadlines under control**: personal bills and company tax deadlines (F24, IMU on company properties,
+   partnership tax return, property contracts).
+4. **Prepare what the company needs** for the year: everything for fiscal year X in one place, downloadable for the
+   accountant.
 
 ## What is wrong today
 
-- The main problem is **complexity**: the user wants a cleaner, more intuitive interface for non-expert family
-  members.
-- Findings from the code (see `design/ia.md`) that make it complex:
-  - about 20 sidebar entries on one level (Dashboard, Documents, saved views, Attributes, Workflows, Mail, Share
-    links, Tasks, Logs, Trash, Configuration, Users & Groups, Settings…), most of them admin-only concerns;
-  - office vocabulary: correspondent, document type, storage path, ASN, custom field, saved view, workflow;
-  - no "to file" state: new documents land in the same list as the archive;
-  - the document page has 8 tabs (Details, Content, Metadata, Preview, Notes, Permissions, History, Duplicates) and a
-    long action menu;
-  - the filter bar has 8+ dropdowns and a search-mode selector.
+- **Complexity** (from the user): the interface must be cleaner and more intuitive for non-expert family members.
+- Found in the code (`design/ia.md`): about 20 sidebar entries on one level; office vocabulary (correspondent, document
+  type, storage path, ASN); no "to file" step; an 8-tab document page; a filter bar with 8+ dropdowns.
+- Specific to this brief: visibility exists (owner + view/edit permissions per user and group), but it is hidden in a
+  "Permissions" dialog in admin vocabulary, and **documents without an owner are visible to every user** — a real risk
+  when company and private documents live together.
 
 ## Freedom and constraints
 
-- **Full freedom**: navigation, screens and workflows may be merged, split and renamed.
-- **Everything that exists today stays reachable**, even if moved to an "advanced" corner (mail rules, workflows,
-  OCR config, logs, tasks, users and permissions, share links, trash, document versions, PDF editor, AI chat).
-- **Upstream merges should stay reasonably easy** in the future. Consequences:
-  - keep the Angular + Bootstrap 5 / ng-bootstrap stack and the REST API unchanged;
-  - prefer new shell/navigation and new screens that reuse existing services and components over rewriting existing
-    components in place;
-  - no back-end model changes for the redesign; household concepts (e.g. "areas", "to file") are expressed with
-    existing data (tags, the inbox tag, custom fields, saved views) **[decided by Claude]**.
-- Accessibility **[decided by Claude]**: WCAG AA contrast, keyboard reachable, labels in plain words, works at
-  390 px.
+- **Full freedom** on structure, navigation, screens and workflows.
+- **Everything that exists today stays reachable**, even if moved to an "advanced" corner.
+- **Upstream merges should stay reasonably easy**: keep Angular + Bootstrap 5 / ng-bootstrap and the REST API; build
+  a new shell and new screens on top of existing services and components; **no back-end model changes**. Spaces,
+  visibility and account types are expressed with existing users, groups, owners, object permissions, tags, custom
+  fields, saved views and workflows **[decided by Claude]**.
+- Accessibility **[decided by Claude]**: WCAG AA contrast, keyboard reachable, plain words, works at 390 px.
+- **Not in scope**: accounting, legally compliant storage of electronic invoices (_conservazione a norma_), booking
+  management. Paperless is the family's working archive next to those tools.
 
 ## What varies between the concepts **[decided by Claude]**
 
-The user asked for a varied set to get the clearest picture. The three concepts span familiar → radical and each
-varies structure, main flow and look:
+The user asked for a varied set. Three concepts, familiar → radical, differing in structure, filing flow and look:
 
-1. familiar: organised by **task** (home, to file, archive) — closest to today, cheapest to merge;
-2. middle: organised by **place / life area** (house, car, health, money…) — a filing cabinet metaphor;
-3. radical: organised around **search** — one box, no sidebar.
+1. **Spazi**: the archive split into spaces (Mio / Famiglia / Società) with a switcher; task-based navigation inside;
+2. **Patrimonio**: organised by the things the family owns and does (people, home, company, each property…);
+3. **Trova**: one archive, one search; visibility is a lens and a badge, not a place.
 
-## References
+## References **[decided by Claude]**
 
-None given by the user. **[decided by Claude]** Positive references: Apple Files / Google Drive (familiar folders),
-Things (calm "inbox → done" flow), Spotlight / Raycast (search-first). Negative: dense enterprise DMS screens.
+Positive: Google Drive "My Drive / Shared drives" (spaces), Apple Files, Things (inbox → done), Spotlight
+(search-first). Negative: dense enterprise DMS and accounting-software screens.
 
 ## Language
 
-Concept UI copy is in **Italian**, the family's language, with Italian household demo data **[decided by Claude]**.
-Design files and commits are in English.
+Concept UI copy in **Italian** with Italian demo data **[decided by Claude]**. Design files and commits in English.

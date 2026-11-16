@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Schedario — concetto B</title>
+  <title>Patrimonio — concetto B</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
-    <a class="logo" href="#/"><span class="logo-mark"></span><span>Schedario di casa</span></a>
-    <form class="find" id="find" role="search"><input id="findq" type="search" placeholder="Cerca in tutto lo schedario…" aria-label="Cerca"></form>
+    <a class="logo" href="#/"><span class="logo-mark"></span><span>Patrimonio di famiglia</span></a>
+    <form class="find" id="find" role="search"><input id="findq" type="search" placeholder="Cerca in tutto quello che puoi vedere…" aria-label="Cerca"></form>
     <a class="btn add" href="#/add" data-tour="add"><span data-i="plus"></span><span class="lbl">Aggiungi</span></a>
-    <button class="me" data-action="menu" aria-label="Menu"><span class="avatar">MR</span></button>
+    <button class="me" data-action="menu" aria-label="Menu" data-tour="account"><span class="avatar" id="me-avatar"></span></button>
   </header>
   <main id="view" tabindex="-1"></main>
   <div id="sheet" class="sheet" hidden></div>
