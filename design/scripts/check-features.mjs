@@ -1,0 +1,151 @@
+// Proves that no Paperless feature is lost in any mock-up of design/mockups/.
+// For every scenario folder (one with index.html), as the maintenance superuser:
+//   - visit each route in window.CHECK_ROUTES and click each selector in window.CHECK_ACTIONS,
+//   - collect the data-f="<feature>" attributes present in the page,
+//   - record JS errors, and horizontal overflow at 390 px for every route,
+//   - save a desktop and a phone screenshot per route in <out>/<scenario>/.
+// Writes design/mockups/shared/coverage.js (read by design/mockups/index.html) and exits 1 if anything is missing.
+//   NODE_DIR=src-ui CHROME=/usr/bin/brave node design/scripts/check-features.mjs design/mockups design/.shots/site
+import { createRequire } from 'node:module'
+import { createServer } from 'node:http'
+import {
+	readFileSync,
+	existsSync,
+	statSync,
+	readdirSync,
+	mkdirSync,
+	writeFileSync,
+} from 'node:fs'
+import { join, extname, normalize } from 'node:path'
+
+const require = createRequire(
+	join(process.env.NODE_DIR || process.cwd(), 'package.json')
+)
+const { chromium } = require('@playwright/test')
+const [siteDir, outDir] = process.argv.slice(2)
+const PORT = Number(process.env.CHECK_PORT || 8291)
+const TYPES = {
+	'.html': 'text/html',
+	'.js': 'text/javascript',
+	'.css': 'text/css',
+	'.woff2': 'font/woff2',
+	'.json': 'application/json',
+}
+const server = createServer((req, res) => {
+	let file = join(
+		siteDir,
+		normalize(decodeURIComponent(req.url.split('?')[0])).replace(
+			/^(\.\.[/\\])+/,
+			''
+		)
+	)
+	if (existsSync(file) && statSync(file).isDirectory())
+		file = join(file, 'index.html')
+	if (!existsSync(file)) {
+		res.writeHead(404)
+		res.end()
+		return
+	}
+	res.writeHead(200, {
+		'Content-Type': TYPES[extname(file)] || 'application/octet-stream',
+	})
+	res.end(readFileSync(file))
+}).listen(PORT)
+const pause = (ms) => new Promise((r) => setTimeout(r, ms))
+const browser = await chromium.launch(
+	process.env.CHROME ? { executablePath: process.env.CHROME } : {}
+)
+const coverage = {},
+	report = []
+let failed = false
+try {
+	for (const slug of readdirSync(siteDir).sort()) {
+		if (!existsSync(join(siteDir, slug, 'index.html')) || slug === 'shared')
+			continue
+		const out = join(outDir, slug)
+		mkdirSync(out, { recursive: true })
+		const errors = [],
+			found = {},
+			overflow = []
+		const run = async (viewport, phone) => {
+			const ctx = await browser.newContext({
+				viewport,
+				isMobile: phone,
+				deviceScaleFactor: phone ? 2 : 1,
+			})
+			const page = await ctx.newPage()
+			page.on('pageerror', (e) => errors.push(String(e).split('\n')[0]))
+			await page.goto(`http://localhost:${PORT}/${slug}/index.html`)
+			await pause(400)
+			await page.evaluate(() => App.switchUser('admin'))
+			await pause(200)
+			await page.addStyleTag({
+				content: '.toast { display: none !important; }',
+			})
+			const { routes, actions, ids } = await page.evaluate(() => ({
+				routes: window.CHECK_ROUTES || [],
+				actions: window.CHECK_ACTIONS || [],
+				ids: window.FEATURE_IDS,
+			}))
+			const collect = async (where) => {
+				for (const f of await page.evaluate(() =>
+					[...document.querySelectorAll('[data-f]')].map((e) => e.dataset.f)
+				))
+					if (!found[f]) found[f] = where
+			}
+			for (const r of routes) {
+				await page.evaluate((h) => {
+					location.hash = h
+				}, r)
+				await pause(250)
+				if (!phone) await collect(r)
+				const name =
+					r.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home'
+				await page.screenshot({
+					path: join(out, `${name}-${phone ? 'phone' : 'desktop'}.png`),
+				})
+				if (phone) {
+					const w = await page.evaluate(
+						() => document.documentElement.scrollWidth
+					)
+					if (w > viewport.width + 1) overflow.push(`${r} (${w}px)`)
+				}
+			}
+			if (!phone)
+				for (const [route, sel] of actions) {
+					await page.evaluate((h) => {
+						location.hash = h
+					}, route)
+					await pause(200)
+					try {
+						await page.click(sel, { timeout: 3000 })
+						await pause(250)
+						await collect(`${route} → ${sel}`)
+					} catch (e) {
+						errors.push(`action ${route} ${sel}: ${String(e).split('\n')[0]}`)
+					}
+					await page.keyboard.press('Escape')
+					await pause(100)
+				}
+			await ctx.close()
+			return ids
+		}
+		const ids = await run({ width: 1440, height: 900 }, false)
+		await run({ width: 390, height: 844 }, true)
+		const missing = ids.filter((id) => !found[id])
+		coverage[slug] = { found, missing, errors, overflow }
+		if (missing.length || errors.length || overflow.length) failed = true
+		report.push(
+			`${slug}: ${ids.length - missing.length}/${ids.length} features${missing.length ? ` — MISSING: ${missing.join(', ')}` : ''}${errors.length ? ` — ERRORS: ${errors.join(' | ')}` : ''}${overflow.length ? ` — OVERFLOW at 390px: ${overflow.join(', ')}` : ''}`
+		)
+	}
+} finally {
+	await browser.close()
+	server.close()
+}
+writeFileSync(
+	join(siteDir, 'shared', 'coverage.js'),
+	`// Generated by design/scripts/check-features.mjs — do not edit.\nwindow.COVERAGE = ${JSON.stringify({ date: new Date().toISOString().slice(0, 10), scenarios: coverage }, null, 1)}\n`
+)
+console.log(report.join('\n'))
+process.exit(failed ? 1 : 0)

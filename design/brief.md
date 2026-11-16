@@ -1,5 +1,27 @@
 # Redesign brief: Paperless for a family and its holding partnership
 
+## Revision 3 (current, 2026-11-16)
+
+The user narrowed the goal after revision 2. This section replaces the account and visibility model below; the
+rest of the file is kept for history.
+
+- **Accounts are fully separate.** A maintenance superuser; a personal account that sees only its own documents; a
+  company account that sees only its own documents. They may differ only in configuration (for example, only the
+  company account has a mail account attached) and, if useful, in what their dashboard shows. No shared spaces or
+  visibility levels.
+- **Do not change Paperless behaviour unless necessary.** All of the above is configuration of stock Paperless
+  (owners, per-user mail rules, per-user dashboard settings) [verified in the code, see the conversation notes in
+  `design/mockups/README.md`].
+- **Three scenarios to compare with today's interface**, all without losing any feature:
+  1. keep the current structure, change the design (theme, typeface, icon set);
+  2. scenario 1 plus some repositioning and redistribution of the views;
+  3. a completely rethought interface, free to restructure every screen.
+- **Deliverable:** a small HTML site showing Paperless as it is today and the three scenarios: `design/mockups/`.
+  Features are listed in `design/mockups/shared/features.js` and checked automatically by
+  `design/scripts/check-features.mjs`.
+
+## Revision 2 (superseded)
+
 Request (2026-11-16): completely rethink the Paperless-ngx interface — structure, navigation and look — so that one
 private place holds both **personal/family documents** and **company documents** (taxes, invoices…), and stays
 intuitive for family members who are not used to this kind of software.

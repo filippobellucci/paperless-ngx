@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paperless a confronto</title>
+<link rel="stylesheet" href="shared/fonts.css">
+<style>
+/* Layout: one 1100px column — intro, the three accounts, four version cards, a comparison table, the feature matrix. */
+:root {
+  --bg: #f4f5f3; --surface: #ffffff; --fg: #1c1f24; --muted: #5f6570; --line: #dfe2dd; --accent: #2346c8; --ok: #2f8a4c; --warn: #b4620b;
+  --c0: #17541f; --c1: #1d6b45; --c2: #0e6e8c; --c3: #2346c8;
+  --ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --display: "Fraunces", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #121417; --surface: #1b1e23; --fg: #e9eaee; --muted: #9ea4ad; --line: #2c3037; --accent: #8ea6ff; --ok: #5cc27e; --warn: #f0a24f; --c0: #4caf5b; --c1: #4cc28a; --c2: #4fb8d6; --c3: #8ea6ff; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #121417; --surface: #1b1e23; --fg: #e9eaee; --muted: #9ea4ad; --line: #2c3037; --accent: #8ea6ff; --ok: #5cc27e; --warn: #f0a24f; --c0: #4caf5b; --c1: #4cc28a; --c2: #4fb8d6; --c3: #8ea6ff; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 15.5px/1.6 var(--ui); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 80px; display: grid; gap: 48px; }
+h1 { font: 600 clamp(34px, 5vw, 54px)/1.05 var(--display); letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+h2 { font: 600 28px/1.15 var(--display); margin: 0 0 6px; letter-spacing: -.01em; }
+h3 { font-size: 17px; margin: 0; }
+p { margin: 0; }
+.lead { font-size: 18px; color: var(--muted); max-width: 64ch; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-size: .88em; }
+a { color: var(--accent); }
+.accounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.acc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; }
+.acc .av { grid-row: span 2; width: 38px; height: 38px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.acc b { font-size: 15px; }
+.acc span { font-size: 13.5px; color: var(--muted); }
+.tip { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.versions { display: grid; gap: 22px; }
+.wrap > *, .versions > *, .ver > * { min-width: 0; }
+.ver { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.ver-shots { background: color-mix(in srgb, var(--vc) 9%, var(--bg)); padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 12px; align-items: start; }
+.ver-shots img { width: 100%; max-width: 100%; display: block; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+.ver-shots .side { display: grid; gap: 10px; }
+.ver-shots .side img { border-radius: 8px; }
+.ver-shots .phone { border-radius: 14px; border: 3px solid var(--fg); }
+.ver-body { padding: 22px 24px; display: grid; gap: 14px; align-content: start; }
+.ver-label { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.num { font: 600 13px var(--mono); color: var(--vc); border: 1.5px solid var(--vc); border-radius: 999px; padding: 1px 9px; }
+.ver-body h2 { font-size: 30px; margin: 0; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.meter { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 6px; }
+.meter i { width: 14px; height: 6px; border-radius: 3px; background: var(--line); }
+.meter i.on { background: var(--vc); }
+.cov { font-weight: 600; color: var(--ok); }
+.cov.bad { color: var(--warn); }
+.open { display: inline-flex; align-items: center; gap: 8px; justify-self: start; background: var(--fg); color: var(--bg); padding: 10px 18px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+.open:hover, .open:focus-visible { background: var(--vc); color: #fff; outline: none; }
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); position: sticky; top: 0; background: var(--surface); }
+tbody th { font-weight: 600; width: 22%; }
+.matrix td { white-space: nowrap; }
+.matrix .grp th { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); font: 600 14px var(--display); }
+.yes { color: var(--ok); font-weight: 700; }
+.no { color: var(--warn); font-weight: 700; }
+.where { color: var(--muted); font-size: 12.5px; margin-left: 4px; }
+.note { font-size: 14px; color: var(--muted); max-width: 72ch; display: grid; gap: 8px; }
+.note b { color: var(--fg); }
+@media (max-width: 860px) {
+  .ver { grid-template-columns: 1fr; }
+  .accounts { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .ver-shots { grid-template-columns: 1fr; }
+  .ver-shots .side { grid-template-columns: 1fr 1fr; }
+  .ver-shots .phone { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .open { transition: background .15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Paperless: com'è oggi e tre modi di cambiarlo</h1>
+    <p class="lead">Quattro versioni cliccabili con gli stessi dati di prova. In tutte e quattro ogni funzionalità di Paperless resta raggiungibile: lo verifica in automatico uno script, i risultati sono nella tabella in fondo.</p>
+    <div class="accounts">
+      <div class="acc"><span class="av" style="background:#2f6f8f">MR</span><b>Marco</b><span>Account personale: vede solo i suoi documenti</span></div>
+      <div class="acc"><span class="av" style="background:#3d4a9c">SP</span><b>Saffi Patrimoni</b><span>Account aziendale: vede solo i suoi, ha la casella email</span></div>
+      <div class="acc"><span class="av" style="background:#6b6f76">AD</span><b>Manutenzione</b><span>Superuser: vede tutto e l'amministrazione</span></div>
+    </div>
+    <p class="tip">In ogni versione, dal menu dell'account (il cerchio con le iniziali), “Prova come” cambia utente: la dashboard e i documenti cambiano con l'account.</p>
+  </header>
+
+  <section>
+    <h2>Le quattro versioni</h2>
+    <p class="muted" style="margin-bottom:18px">Dalla più vicina a oggi alla più diversa.</p>
+    <div class="versions" id="versions"></div>
+  </section>
+
+  <section>
+    <h2>Cosa cambia, in breve</h2>
+    <p class="muted" style="margin-bottom:14px">Le stime sul lavoro e sui conflitti con gli aggiornamenti di upstream sono indicative.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th></th><th>Oggi</th><th>1 · Rifinito</th><th>2 · Riorganizzato</th><th>3 · Ripensato</th></tr></thead>
+      <tbody>
+        <tr><th>Navigazione</th><td>Barra laterale con circa 20 voci</td><td>Uguale</td><td>Barra a icone (6 voci) + pannello che cambia con la sezione</td><td>5 sezioni in alto + una casella per cercare, chiedere, andare</td></tr>
+        <tr><th>Lista documenti</th><td>Barra di 8 filtri a tendina, tabella o schede</td><td>Uguale, più leggibile</td><td>Filtri nel pannello; anteprima a destra senza uscire dalla lista</td><td>Linea del tempo per mese, filtri a pillole, griglia o tabella</td></tr>
+        <tr><th>Documento</th><td>8 schede orizzontali, anteprima a destra</td><td>Uguale</td><td>Sezioni in verticale, azioni in una barra di icone</td><td>Lettore: pagine a sinistra (con ruota, dividi, elimina), scheda a destra, il resto in basso</td></tr>
+        <tr><th>Gestione e amministrazione</th><td>Voci separate nel menu</td><td>Uguale</td><td>Unite in “Gestisci” e “Sistema”</td><td>“Raccolte”, “Regole” (frasi Quando… allora…), Impostazioni in una pagina con ricerca</td></tr>
+        <tr><th>Documenti nuovi (Inbox)</th><td>Etichetta Inbox, da filtrare a mano</td><td>Uguale</td><td>Schermata “Da elaborare” con suggerimenti</td><td>In “Oggi”, una scheda per documento con “Va bene”</td></tr>
+        <tr><th>Grafica</th><td>Bootstrap, font di sistema, icone Bootstrap</td><td>Inter, icone a linea, colori e spaziature nuovi</td><td>Plus Jakarta Sans, barra scura, accento blu petrolio</td><td>Fraunces + Instrument Sans + IBM Plex Mono, carta e inchiostro</td></tr>
+        <tr><th>Lavoro sul codice</th><td>—</td><td>Basso: tema, font e icone</td><td>Medio: nuova cornice e nuove schermate di raccordo</td><td>Alto: quasi tutte le schermate nuove</td></tr>
+        <tr><th>Conflitti con upstream</th><td>—</td><td>Pochi: soprattutto file di stile</td><td>Alcuni: cornice e lista documenti</td><td>Molti: ogni aggiornamento dell'interfaccia va riportato a mano</td></tr>
+        <tr><th>Funzionalità</th><td id="cov-current"></td><td id="cov-restyle"></td><td id="cov-layout"></td><td id="cov-radical"></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Ogni funzionalità, versione per versione</h2>
+    <p class="muted" style="margin-bottom:14px" id="matrix-intro"></p>
+    <div class="tbl-wrap"><table class="matrix"><thead><tr><th>Funzionalità</th><th>Oggi</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody id="matrix"></tbody></table></div>
+  </section>
+
+  <section class="note">
+    <p><b>Cosa è finto.</b> Dati inventati e in memoria (si azzerano ricaricando), ricerca semplificata, caricamento simulato. Le azioni come Scarica, Condividi o Invia mostrano un messaggio “Demo”. La versione “Oggi” è una ricostruzione dell'interfaccia attuale, non l'app vera.</p>
+    <p><b>Fuori dall'interfaccia, invariati in tutte le versioni:</b> backup ed export/import, ricostruzione dell'indice, controllo di integrità, rinomina dei file, nuove etichette su documenti esistenti (comandi da terminale).</p>
+    <p><b>Come si verifica.</b> Ogni comando che rappresenta una funzionalità è marcato; <span class="mono">design/scripts/check-features.mjs</span> visita ogni schermata di ogni versione come superuser, controlla che ci siano tutte le 72 funzionalità, che non ci siano errori e che sul telefono (390 px) niente scorra di lato.</p>
+  </section>
+</div>
+<script src="shared/features.js"></script>
+<script src="shared/coverage.js"></script>
+<script>
+const VERSIONS = [
+  { slug: 'current', n: 'Oggi', name: 'Paperless com’è', color: 'var(--c0)', shots: ['dashboard', 'documents', 'doc-7'], what: 'L’interfaccia attuale ricostruita: barra verde in alto, menu laterale con tutte le voci, dashboard a widget, lista con filtri a tendina, documento a schede.', look: 'Bootstrap · font di sistema · icone Bootstrap', change: 0 },
+  { slug: 'restyle', n: '1', name: 'Rifinito', color: 'var(--c1)', shots: ['dashboard', 'documents', 'doc-7'], what: 'Stessa struttura e stesse schermate, voce per voce. Cambiano il carattere, il pacchetto di icone, i colori, gli spazi, i bottoni e le tabelle.', look: 'Inter · icone a linea · verde pino, superfici chiare', change: 1 },
+  { slug: 'layout', n: '2', name: 'Riorganizzato', color: 'var(--c2)', shots: ['home', 'docs', 'doc-7'], what: 'Oltre alla grafica, cambia dove stanno le cose: barra a icone e pannello contestuale, lista con anteprima laterale, sezioni del documento in verticale, “Gestisci” e “Sistema” uniti, ricerca con Ctrl+K.', look: 'Plus Jakarta Sans · icone a linea · blu petrolio', change: 2 },
+  { slug: 'radical', n: '3', name: 'Ripensato', color: 'var(--c3)', shots: ['oggi', 'archivio', 'doc-7'], what: 'Tutte le schermate ristrutturate: “Oggi” con cose da sistemare e scadenze, archivio come linea del tempo, documento come lettore, “Raccolte” e “Regole”, impostazioni in una pagina.', look: 'Fraunces + Instrument Sans + IBM Plex Mono · carta e inchiostro, blu cobalto', change: 3 },
+]
+const cov = (window.COVERAGE && window.COVERAGE.scenarios) || {}
+const total = window.FEATURE_IDS.length
+const covText = (slug) => { const c = cov[slug]; if (!c) return '<span class="cov bad">non ancora verificato</span>'; const ok = total - c.missing.length; return `<span class="cov ${c.missing.length ? 'bad' : ''}">${ok}/${total}</span>${c.missing.length ? ` mancano: ${c.missing.join(', ')}` : ' verificate'}` }
+const meter = (n) => `<span class="meter" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`
+document.getElementById('versions').innerHTML = VERSIONS.map((v) => `<article class="ver" style="--vc:${v.color}">
+  <div class="ver-shots"><a href="${v.slug}/index.html"><img src="shared/previews/${v.slug}-${v.shots[0]}.jpg" alt="${v.name}: schermata iniziale" loading="lazy"></a>
+    <div class="side"><img src="shared/previews/${v.slug}-${v.shots[1]}.jpg" alt="${v.name}: lista documenti" loading="lazy"><img src="shared/previews/${v.slug}-${v.shots[2]}.jpg" alt="${v.name}: un documento" loading="lazy"><img class="phone" src="shared/previews/${v.slug}-phone.jpg" alt="${v.name} sul telefono" loading="lazy"></div></div>
+  <div class="ver-body"><div class="ver-label"><span class="num">${v.n}</span><h2>${v.name}</h2></div><p>${v.what}</p>
+    <dl class="facts"><dt>Grafica</dt><dd>${v.look}</dd><dt>Cambia la struttura</dt><dd>${meter(v.change)}${['no', 'no', 'in parte', 'del tutto'][v.change]}</dd><dt>Funzionalità</dt><dd>${covText(v.slug)}</dd></dl>
+    <a class="open" href="${v.slug}/index.html">Apri ${v.n === 'Oggi' ? 'la versione attuale' : `lo scenario ${v.n}`} →</a></div></article>`).join('')
+VERSIONS.forEach((v) => { document.getElementById(`cov-${v.slug}`).innerHTML = covText(v.slug) })
+const PLACES = {
+  dashboard: 'Dashboard', documents: 'Documenti', view: 'Vista salvata', doc: 'Documento', attributes: 'Attributi', savedviews: 'Viste salvate', sharelinks: 'Link condivisi', workflows: 'Workflow', mail: 'Posta', trash: 'Cestino', settings: 'Impostazioni', config: 'Configurazione', usersgroups: 'Utenti e gruppi', tasks: 'Attività', logs: 'Log',
+  home: 'Home', docs: 'Documenti', inbox: 'Da elaborare', manage: 'Gestisci', system: 'Sistema', oggi: 'Oggi', archivio: 'Archivio', raccolte: 'Raccolte', regole: 'Regole', impostazioni: 'Impostazioni',
+}
+const place = (where) => { if (!where) return ''; const [route, action] = where.split(' → '); const parts = route.replace('#/', '').split('/'); return `${PLACES[parts[0]] || parts[0]}${action ? ' · menu' : ''}` }
+document.getElementById('matrix-intro').textContent = window.COVERAGE ? `Verificato il ${window.COVERAGE.date}. Accanto alla spunta, la schermata dove lo script l’ha trovata per prima (spesso è raggiungibile anche da altre).` : 'Risultati della verifica non ancora disponibili.'
+document.getElementById('matrix').innerHTML = window.FEATURES.map(([group, list]) => `<tr class="grp"><th colspan="5">${group}</th></tr>${list.map(([id, name]) => `<tr><th>${name}</th>${VERSIONS.map((v) => { const w = cov[v.slug]?.found?.[id]; return `<td>${w ? `<span class="yes">✓</span><span class="where">${place(w)}</span>` : cov[v.slug] ? '<span class="no">manca</span>' : '—'}</td>` }).join('')}</tr>`).join('')}`).join('')
+</script>
+</body>
+</html>
