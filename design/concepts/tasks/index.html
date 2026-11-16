@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casa — concetto A</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <nav class="side" aria-label="Navigazione principale">
+      <div class="brand"><span class="brand-mark">P</span><span>Documenti di casa</span></div>
+      <a href="#/home" data-nav="home"><span data-i="home"></span><span>Home</span></a>
+      <a href="#/inbox" data-nav="inbox"><span data-i="inbox"></span><span>Da archiviare</span><b class="count" id="inbox-count"></b></a>
+      <a href="#/archive" data-nav="archive"><span data-i="archive"></span><span>Archivio</span></a>
+      <a href="#/add" data-nav="add"><span data-i="plus"></span><span>Aggiungi</span></a>
+      <div class="side-spacer"></div>
+      <a href="#/settings" data-nav="settings"><span data-i="gear"></span><span>Impostazioni</span></a>
+      <button class="me" data-action="menu"><span class="avatar" style="background:#2f6f8f">MR</span><span>Marco</span></button>
+    </nav>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <div id="sheet" class="sheet" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trova — concetto C</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="#/" data-action="reset" aria-label="Inizio">trova<span>.</span></a>
+    <div class="top-end">
+      <button class="iconbtn" data-action="add" aria-label="Aggiungi documenti" data-tour="add"><span data-i="plus"></span></button>
+      <button class="iconbtn me" data-action="menu" aria-label="Menu">MR</button>
+    </div>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <div id="overlay" class="overlay" hidden></div>
+  <div id="sheet" class="sheet" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
