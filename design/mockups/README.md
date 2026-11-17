@@ -7,7 +7,7 @@ mock-ups that share the same demo data (`shared/data.js`) and three accounts: Ma
 | Folder     | What it is                                                                                          |
 | ---------- | --------------------------------------------------------------------------------------------------- |
 | `current/` | Today's interface rebuilt from `src-ui/` (same screens, Bootstrap look, Bootstrap Icons)            |
-| `restyle/` | Scenario 1: identical markup to `current/` (`shared/classic.js`), new CSS, Inter, line icons        |
+| `restyle/` | Scenario 1: identical markup to `current/` (`shared/classic.js`), new CSS, Inter, line icons; theme picker (`themes.js`) |
 | `layout/`  | Scenario 2: icon rail + contextual panel, master-detail list, merged hubs, command palette          |
 | `radical/` | Scenario 3: five sections, one search/ask box, timeline archive, document reader, one settings page |
 

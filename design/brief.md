@@ -1,6 +1,14 @@
 # Redesign brief: Paperless for a family and its holding partnership
 
-## Revision 3 (current, 2026-11-16)
+## Decision (2026-11-17)
+
+The user chose **scenario 1** (`design/mockups/restyle/`) and asked for one addition: in Settings, a choice of
+**themes** beyond light/dark, so the interface can be personalised a little more. Mock-up: Settings → General →
+Theme in `restyle/` (`restyle/themes.js`): five presets (Refined — the default, Classic — today's look, Slate,
+Paper, High contrast), each with light and dark values, fonts and corner radii; mode (system / light / dark) and
+the accent colour stay independent, as today's dark-mode and theme-colour settings are.
+
+## Revision 3 (2026-11-16)
 
 The user narrowed the goal after revision 2. This section replaces the account and visibility model below; the
 rest of the file is kept for history.
