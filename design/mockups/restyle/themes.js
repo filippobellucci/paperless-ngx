@@ -70,13 +70,26 @@
 		const primary = state.accent || c.primary
 		const onPrimary = state.accent ? (luma(state.accent) > 0.6 ? '#111111' : '#ffffff') : c.onPrimary
 		const v = {
-			'--bg': c.bg, '--bg-side': c.side, '--surface': c.surface, '--fg': c.fg, '--muted': c.muted, '--line': c.line,
-			'--primary': primary, '--primary-fg': onPrimary,
+			'--bg': c.bg,
+			'--bg-side': c.side,
+			'--surface': c.surface,
+			'--fg': c.fg,
+			'--muted': c.muted,
+			'--line': c.line,
+			'--primary': primary,
+			'--primary-fg': onPrimary,
 			'--primary-hover': `color-mix(in srgb, ${primary} 84%, ${dark ? '#fff' : '#000'})`,
 			'--primary-soft': `color-mix(in srgb, ${primary} ${dark ? 22 : 13}%, ${c.surface})`,
-			'--top-bg': c.top, '--top-fg': c.onTop, '--field': dark ? c.bg : c.surface,
-			'--font': t.font, '--font-head': t.head, '--fs': t.fs || '14.5px',
-			'--radius': `${t.radius[0]}px`, '--radius-sm': `${t.radius[1]}px`, '--r-ctl': `${t.radius[2]}px`, '--pill': `${t.radius[3]}px`,
+			'--top-bg': c.top,
+			'--top-fg': c.onTop,
+			'--field': dark ? c.bg : c.surface,
+			'--font': t.font,
+			'--font-head': t.head,
+			'--fs': t.fs || '14.5px',
+			'--radius': `${t.radius[0]}px`,
+			'--radius-sm': `${t.radius[1]}px`,
+			'--r-ctl': `${t.radius[2]}px`,
+			'--pill': `${t.radius[3]}px`,
 		}
 		const root = document.documentElement
 		for (const [k, val] of Object.entries(v)) root.style.setProperty(k, val)
@@ -110,14 +123,16 @@
       <strong style="font-family:${t.head};color:${c.fg}">Aa</strong></span>`
 	}
 	function settingsHtml() {
-		const modes = [['auto', 'Come il sistema'], ['light', 'Chiaro'], ['dark', 'Scuro']]
+		const modes = [
+			['auto', 'Come il sistema'],
+			['light', 'Chiaro'],
+			['dark', 'Scuro'],
+		]
 		return `<div id="theme-picker" class="theme-picker">
       <div class="th-grid" role="radiogroup" aria-label="Tema">${Object.entries(THEMES)
 				.map(([id, t]) => `<button type="button" role="radio" aria-checked="${state.theme === id}" class="th-card ${state.theme === id ? 'on' : ''}" data-theme-id="${id}">${swatch(id)}<span class="th-name">${t.name}</span><span class="th-note">${t.note}</span></button>`)
 				.join('')}</div>
-      <div class="th-line"><span class="th-lab">Modalità</span><div class="btn-group" role="radiogroup" aria-label="Modalità">${modes
-				.map(([m, l]) => `<button type="button" class="btn btn-sm ${state.mode === m ? 'active' : ''}" data-theme-mode="${m}">${l}</button>`)
-				.join('')}</div></div>
+      <div class="th-line"><span class="th-lab">Modalità</span><div class="btn-group" role="radiogroup" aria-label="Modalità">${modes.map(([m, l]) => `<button type="button" class="btn btn-sm ${state.mode === m ? 'active' : ''}" data-theme-mode="${m}">${l}</button>`).join('')}</div></div>
       <div class="th-line"><span class="th-lab">Colore principale</span><input type="color" value="${state.accent || (THEMES[state.theme] || THEMES.refined)[isDark() ? 'dark' : 'light'].primary}" aria-label="Colore principale" data-theme-accent> <button type="button" class="btn btn-sm" data-theme-reset ${state.accent ? '' : 'disabled'}>Usa quello del tema</button></div>
       <label class="th-check"><input type="checkbox" checked> Inverti le miniature in modalità scura</label>
       <p class="muted small">Il tema si applica subito e vale solo per il tuo account.</p></div>`

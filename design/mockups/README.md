@@ -4,12 +4,12 @@ Open `index.html` in a browser (no build, no network: fonts are in `shared/fonts
 mock-ups that share the same demo data (`shared/data.js`) and three accounts: Marco (personal), Saffi Patrimoni
 (company, with the mail account) and Manutenzione (superuser). Each mock-up has "Prova come" in the account menu.
 
-| Folder     | What it is                                                                                          |
-| ---------- | --------------------------------------------------------------------------------------------------- |
-| `current/` | Today's interface rebuilt from `src-ui/` (same screens, Bootstrap look, Bootstrap Icons)            |
+| Folder     | What it is                                                                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `current/` | Today's interface rebuilt from `src-ui/` (same screens, Bootstrap look, Bootstrap Icons)                                 |
 | `restyle/` | Scenario 1: identical markup to `current/` (`shared/classic.js`), new CSS, Inter, line icons; theme picker (`themes.js`) |
-| `layout/`  | Scenario 2: icon rail + contextual panel, master-detail list, merged hubs, command palette          |
-| `radical/` | Scenario 3: five sections, one search/ask box, timeline archive, document reader, one settings page |
+| `layout/`  | Scenario 2: icon rail + contextual panel, master-detail list, merged hubs, command palette                               |
+| `radical/` | Scenario 3: five sections, one search/ask box, timeline archive, document reader, one settings page                      |
 
 ## No feature lost
 
