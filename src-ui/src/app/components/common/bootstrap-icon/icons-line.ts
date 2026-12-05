@@ -54,6 +54,7 @@ import lucideEllipsis from 'lucide-static/icons/ellipsis.svg'
 import lucideEllipsisVertical from 'lucide-static/icons/ellipsis-vertical.svg'
 import lucideExternalLink from 'lucide-static/icons/external-link.svg'
 import lucideEye from 'lucide-static/icons/eye.svg'
+import lucideEyeOff from 'lucide-static/icons/eye-off.svg'
 import lucideFile from 'lucide-static/icons/file.svg'
 import lucideFileCheck from 'lucide-static/icons/file-check.svg'
 import lucideFileDiff from 'lucide-static/icons/file-diff.svg'
@@ -147,6 +148,9 @@ import lucideX from 'lucide-static/icons/x.svg'
  * the Bootstrap icon. Add an entry here when registering a new icon in
  * `./icons.ts`.
  */
+import lucideScanText from 'lucide-static/icons/scan-text.svg'
+import lucideSlidersHorizontal from 'lucide-static/icons/sliders-horizontal.svg'
+
 export const iconsLine: Record<string, string> = {
   airplane: lucidePlane,
   archive: lucideArchive,
@@ -166,6 +170,7 @@ export const iconsLine: Record<string, string> = {
   bell: lucideBell,
   bodyText: lucideTextAlignStart,
   bookmark: lucideBookmark,
+  boundingBoxCircles: lucideScanText,
   boxArrowInRight: lucideLogIn,
   boxArrowUp: lucideShare,
   boxArrowUpRight: lucideExternalLink,
@@ -217,6 +222,7 @@ export const iconsLine: Record<string, string> = {
   exclamationTriangle: lucideTriangleAlert,
   exclamationTriangleFill: lucideTriangleAlert,
   eye: lucideEye,
+  eyeSlash: lucideEyeOff,
   fileEarmark: lucideFile,
   fileEarmarkArrowUp: lucideFileUp,
   fileEarmarkCheck: lucideFileCheck,
@@ -228,6 +234,7 @@ export const iconsLine: Record<string, string> = {
   fileEarmarkPerson: lucideFileUser,
   fileEarmarkPlus: lucideFilePlus,
   fileEarmarkRichtext: lucideFileImage,
+  fileEarmarkRuled: lucideFileSpreadsheet,
   fileEarmarkSpreadsheet: lucideFileSpreadsheet,
   files: lucideFiles,
   fileText: lucideFileText,
@@ -279,6 +286,7 @@ export const iconsLine: Record<string, string> = {
   send: lucideSend,
   shop: lucideStore,
   slashCircle: lucideBan,
+  sliders2: lucideSlidersHorizontal,
   sliders2Vertical: lucideSlidersVertical,
   sortAlphaDown: lucideArrowDownAZ,
   sortAlphaUpAlt: lucideArrowUpZA,

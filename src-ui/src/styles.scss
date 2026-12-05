@@ -18,6 +18,9 @@ $form-file-button-hover-bg: var(--pngx-bg-alt);
 @import "@fontsource-variable/fraunces/wght.css";
 
 // re-created bootstrap styles
+.mt-n1 {
+  margin-top: -0.25rem;
+}
 .mt-n2 {
   margin-top: -0.5rem;
 }
@@ -417,10 +420,17 @@ th[pngxSortable] {
   .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value {
     background-color: transparent;
     border-color: transparent;
+    // split ng-select's 5px bottom margin so values stay vertically centered
+    margin-block: 2.5px;
   }
 
   .ng-select.ng-select-multiple .ng-select-container .ng-value-container {
-    padding-top: 1px;
+    padding-top: 0;
+  }
+
+  // undo bootstrap's .btn .badge nudge
+  .tag-wrap .badge {
+    top: 0;
   }
 }
 
@@ -693,6 +703,12 @@ table.table {
 
   .modal-xl {
     --bs-modal-width: 1140px;
+  }
+}
+
+@media (min-width: 992px) {
+  .modal-xxl {
+    --bs-modal-width: min(1440px, calc(100vw - 2 * var(--bs-modal-margin)));
   }
 }
 
