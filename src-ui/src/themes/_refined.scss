@@ -363,6 +363,27 @@ $scope: ':root:not([data-pngx-theme="classic"])';
     }
   }
 
+  // Nested tags (split pill): one ring around the whole pill instead of one per segment, so the segments
+  // read as a single pill. The ring is an overlay because an inset shadow on the container would sit under
+  // the segments' backgrounds.
+  pngx-tag .split-pill {
+    position: relative;
+    border-radius: var(--pngx-radius-pill);
+
+    > .badge:not(.private) {
+      box-shadow: none;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px var(--bs-border-color);
+      pointer-events: none;
+    }
+  }
+
   .toast {
     border-radius: var(--bs-border-radius-lg);
   }
