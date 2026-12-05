@@ -117,7 +117,7 @@ describe('BootstrapIconComponent', () => {
 
   it('should have a line icon for every registered icon except brand logos', () => {
     const missing = Object.keys(icons).filter((key) => !iconsLine[key])
-    expect(missing).toEqual(['google', 'microsoft'])
+    expect(missing).toEqual(['github', 'google', 'microsoft'])
     expect(Object.keys(iconsLine).filter((key) => !icons[key])).toEqual([])
   })
 })
